@@ -1,5 +1,5 @@
-# 作品・出展・印刷物の一覧。上から新しい順に並び、トップには先頭の3件が出る
-# 画像は src/content/works/ に置き、このファイルからの相対パスで書く
+# 作品・出展・印刷物・受賞歴の一覧。上から新しい順に並び、トップには先頭の3件が出る
+# 画像は src/content/works/ に置き、このファイルからの相対パスで書く（受賞歴は画像を書かず、AWARD の板が出る）
 # 項目の意味と、書けない組み合わせは src/content.config.ts を参照
 
 - id: nt-nagoya-2026
@@ -90,3 +90,15 @@
   authors: [UYUPUN]
   thumbnail: ./works/xen.jpg
   youtube: ZFYtnfJlMT8
+
+- id: spajam2025-tokyo
+  title: SPAJAM2025 東京予選 優秀賞
+  type: award
+  date: 2025-10
+  url: https://spajam.jp/result/
+
+- id: spajam2019-kansai
+  title: SPAJAM2019 関西予選 最優秀賞
+  type: award
+  date: 2019-05
+  url: https://history.spajam.jp/2019/entry/kansai/
