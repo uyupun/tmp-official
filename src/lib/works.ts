@@ -16,16 +16,21 @@ export function hrefOf(work: Work): string | undefined {
   return undefined;
 }
 
+// 画像のないカード（受賞歴）で、画像の代わりに置く文字の板の縦横比
+const PLATE_RATIO = 2;
+
 // カードの画像の縦横比（幅 / 高さ）。並べ方の計算とカードの表示で同じ値を使う
 export function ratioOf(work: Work): number {
-  const { width, height } = work.data.thumbnail;
-  return width / height;
+  const { thumbnail } = work.data;
+  if (!thumbnail) return PLATE_RATIO;
+  return thumbnail.width / thumbnail.height;
 }
 
 const typeLabel: Record<Work["data"]["type"], string> = {
   work: "WORK",
   exhibition: "EXHIBITION",
   print: "PRINT",
+  award: "AWARD",
 };
 
 // 年月を「Nov 2026」の形にする（作品名の下の行は英語なので、日付も英語の月名にそろえる）
@@ -39,7 +44,7 @@ function formatDate(date: Date): string {
   });
 }
 
-// 作品名の下に添える情報。種別は常に出し、出展と印刷物には年月を、作者がいれば名前を足す
+// 作品名の下に添える情報。種別は常に出し、出展・印刷物・受賞歴には年月を、作者がいれば名前を足す
 // 作品は更新され続けるので日付を出さない
 // 中黒で並べるだけでは名前が作者だと分からないので、by を付ける
 export function captionOf(work: Work): string {
