@@ -26,7 +26,7 @@ const works = defineCollection({
         // 動画のサムネイルを使う場合も、余白を見て切り抜いたものを置く（縦横比がそのままカードの形になる）
         // 受賞歴には見せる画像がないので書かない（画像の代わりに文字の板を出す）
         thumbnail: image().optional(),
-        // 作ったメンバーの名前（MEMBERS の表記と同じ）。チーム全体で作ったものは UYUPUN と書く。出展には書かない
+        // 作ったメンバーの名前（MEMBERS の表記と同じ）。チーム全体で作ったものは UYUPUN と書く。出展と受賞歴には書かない
         authors: z.array(z.string()).nonempty().optional(),
         // YouTube の動画ID（https://www.youtube.com/watch?v=<ここ>）。url がなければカードの行き先になる
         // URL を丸ごと貼る間違いを止める。ID の長さは公式に決まっていないので、使える文字だけを確かめる
@@ -59,11 +59,16 @@ const works = defineCollection({
         message: "受賞歴（award）以外には thumbnail が必要です",
         path: ["thumbnail"],
       })
-      .refine((data) => data.type !== "exhibition" || !data.authors, {
-        message:
-          "出展（exhibition）には authors を書きません（UYUPUN として出たものなので）",
-        path: ["authors"],
-      }),
+      .refine(
+        (data) =>
+          (data.type !== "exhibition" && data.type !== "award") ||
+          !data.authors,
+        {
+          message:
+            "出展（exhibition）と受賞歴（award）には authors を書きません（UYUPUN として出たものなので）",
+          path: ["authors"],
+        },
+      ),
 });
 
 export const collections = { works };
