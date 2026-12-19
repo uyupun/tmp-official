@@ -1,4 +1,4 @@
 [tools]
 node = "24.13.0"
 npm = "11.6.2"
-actionlint = "latest"
+actionlint = "1.7.12"
