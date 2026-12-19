@@ -21,5 +21,9 @@
     "@biomejs/biome": "2.6.11",
     "@vitejs/plugin-basic-ssl": "2.3.0",
     "lefthook": "2.3.3"
+  },
+  "allowScripts": {
+    "fsevents": false,
+    "lefthook": false
   }
 }
