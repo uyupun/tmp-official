@@ -3,8 +3,8 @@
   "type": "module",
   "version": "0.0.1",
   "engines": {
-    "node": "24.13.0",
-    "npm": "11.6.2"
+    "node": "26.15.0",
+    "npm": "11.21.3"
   },
   "scripts": {
     "prepare": "lefthook install",
